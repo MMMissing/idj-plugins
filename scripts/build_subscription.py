@@ -63,12 +63,26 @@ def render_html(args_name: str, base_url: str, entries: list) -> str:
         pkg_url = html.escape(f"{base_url}/packages/{e['_fname']}")
         size_str = html.escape(fmt_size(e["_size"]))
         is_adult = e["adult"]
-        search_blob = html.escape(f"{e['name']} {e['id']} {e['description']} {tlabel}".lower())
+        author_name = (e.get("_author_name") or "").strip()
+        author_url = (e.get("_author_contact") or "").strip()
+        search_blob = html.escape(f"{e['name']} {e['id']} {e['description']} {tlabel} {author_name} {author_url}".lower())
         adult_tag = '<span class="tag tag-adult" title="需在 App 片源管理解锁隐藏片源后可见">18+</span>' if is_adult else ""
         adult_note = '<div class="adult-hint">需在 App「片源管理」解锁隐藏片源后显示</div>' if is_adult else ""
+        if author_url.startswith("https://") or author_url.startswith("http://"):
+            short_repo = author_url.replace("https://github.com/", "").replace("https://", "").rstrip("/")
+            source_html = (
+                f'<div class="p-source">'
+                f'<span>来源：</span>'
+                f'<a href="{html.escape(author_url)}" target="_blank" rel="noopener">{html.escape(author_name or short_repo)} ({html.escape(short_repo)}) ↗</a>'
+                f'</div>'
+            )
+        elif author_name:
+            source_html = f'<div class="p-source"><span>作者：{html.escape(author_name)}</span></div>'
+        else:
+            source_html = ""
         cards_html.append(
             f'<article class="p-card" data-type="{html.escape(t)}" data-adult="{"true" if is_adult else "false"}" '
-            f'data-search="{search_blob}" style="--delay:{idx * 35}ms">'
+            f'data-search="{search_blob}" style="--delay:{min(idx, 20) * 28}ms">'
             f'<div class="p-top">'
             f'<div class="p-icon icon-{html.escape(t)}">{icon_svg}</div>'
             f'<div class="p-meta">'
@@ -84,6 +98,7 @@ def render_html(args_name: str, base_url: str, entries: list) -> str:
             f'</div>'
             f'</div>'
             f'<p class="p-desc">{html.escape(e["description"] or "idj1 外部扩展插件")}</p>'
+            f'{source_html}'
             f'{adult_note}'
             f'<div class="p-actions">'
             f'<button class="btn-ghost copy-pkg" type="button" data-url="{pkg_url}" data-label="{html.escape(e["name"])}">'
@@ -106,6 +121,30 @@ def render_html(args_name: str, base_url: str, entries: list) -> str:
         if adult_count > 0
         else ""
     )
+
+    upstream_repos = {}
+    for e in entries:
+        u = (e.get("_author_contact") or "").strip()
+        if u.startswith("https://") or u.startswith("http://"):
+            name = (e.get("_author_name") or u).strip()
+            rec = upstream_repos.setdefault(u, {"name": name, "count": 0})
+            rec["count"] += 1
+    if upstream_repos:
+        repo_links = "、".join(
+            f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(info["name"])}</a>（{info["count"]} 个插件）'
+            for u, info in sorted(upstream_repos.items(), key=lambda kv: -kv[1]["count"])
+        )
+        credits_section = (
+            f'<section id="credits" aria-label="来源与致谢">'
+            f'<h2 class="section-title">上游仓库与原作者致谢</h2>'
+            f'<div class="notice credits-box">'
+            f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-8.5C.5 9.2 2.4 5 6.5 5c2.2 0 3.7 1.2 4.5 2.4C11.8 6.2 13.3 5 15.5 5 19.6 5 21.5 9.2 21.5 12.5 19 16.65 12 21 12 21z"/></svg>'
+            f'<span>本订阅源部分外部插件改编并封装自开源社区项目，特此致谢原作者：{repo_links}。所有插件均在清单与卡片中保留原作者及来源仓库链接；如有署名或收录调整需求，欢迎在 GitHub 提 Issue 联系处理。</span>'
+            f'</div>'
+            f'</section>'
+        )
+    else:
+        credits_section = ""
 
     title_esc = html.escape(args_name)
     sub_url_esc = html.escape(sub_url)
@@ -598,12 +637,34 @@ h1 {{
   text-overflow: ellipsis;
 }}
 .p-desc {{
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 13.5px;
   color: var(--fg-sub);
   line-height: 1.62;
   flex: 1;
 }}
+.p-source {{
+  margin: -4px 0 10px;
+  font-size: 12px;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}}
+.p-source a {{
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  word-break: break-all;
+}}
+.p-source a:hover {{ text-decoration: underline; }}
+.credits-box a {{
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}}
+.credits-box a:hover {{ text-decoration: underline; }}
 .adult-hint {{
   margin: -6px 0 14px;
   font-size: 12px;
@@ -823,6 +884,8 @@ footer a:hover {{ color: var(--fg); }}
     </div>
   </section>
 
+  {credits_section}
+
   <footer>
     <span>最近同步：{now_cst} (UTC+8) · 共 {len(entries)} 个插件</span>
     <div class="foot-links">
@@ -976,6 +1039,7 @@ def main() -> None:
             integrity_files[entry_file] = computed_hash
             manifest["update"] = {"url": f"{base_url}/packages/{fname}"}
 
+        author = manifest.get("author") if isinstance(manifest.get("author"), dict) else {}
         serialized = json.dumps(bundle, ensure_ascii=False, indent=2) + "\n"
         entries.append({
             "id": manifest["id"],
@@ -987,6 +1051,8 @@ def main() -> None:
             "manifest": f"packages/{fname}",
             "_fname": fname,
             "_size": len(serialized.encode("utf-8")),
+            "_author_name": str(author.get("name") or ""),
+            "_author_contact": str(author.get("contact") or ""),
         })
         processed[fname] = serialized
 
