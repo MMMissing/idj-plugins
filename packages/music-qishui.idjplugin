@@ -3,7 +3,7 @@
     "schema": 1,
     "id": "com.iduanju.music.qishui",
     "name": "汽水音乐",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
       "name": "iDuanJu"
     },
@@ -23,9 +23,14 @@
       ],
       "media": [
         "*.douyinvod.com",
+        "*.douyinpic.com",
         "*.byteimg.com",
+        "*.ibyteimg.com",
+        "*.toutiaoimg.com",
+        "*.bytecdn.cn",
         "*.snssdk.com",
         "*.pstatp.com",
+        "*.qishui.com",
         "*.tiktokcdn.com"
       ],
       "storage": false,

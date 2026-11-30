@@ -3,7 +3,7 @@
     "schema": 1,
     "id": "com.iduanju.music.qq",
     "name": "QQ 音乐",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
       "name": "iDuanJu"
     },
@@ -27,7 +27,10 @@
         "*.stream.qqmusic.qq.com",
         "dl.stream.qqmusic.qq.com",
         "isure.stream.qqmusic.qq.com",
-        "y.gtimg.cn"
+        "y.gtimg.cn",
+        "*.gtimg.cn",
+        "*.qpic.cn",
+        "*.qq.com"
       ],
       "storage": false,
       "login": true,

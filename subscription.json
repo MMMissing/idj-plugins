@@ -4,7 +4,7 @@
     {
       "id": "com.iduanju.hongguo",
       "name": "红果短剧",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "type": "shortdrama",
       "adult": false,
       "description": "红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步",
@@ -22,7 +22,7 @@
     {
       "id": "com.iduanju.music.qq",
       "name": "QQ 音乐",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "music",
       "adult": false,
       "description": "QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析",
@@ -31,7 +31,7 @@
     {
       "id": "com.iduanju.music.catalog",
       "name": "全平台音乐目录（洛雪伴侣）",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "music",
       "adult": false,
       "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，专为搭配洛雪自定义音源（.js）播放无损直链而设计",
@@ -40,7 +40,7 @@
     {
       "id": "com.iduanju.music.qishui",
       "name": "汽水音乐",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "music",
       "adult": false,
       "description": "汽水音乐外部插件：官方热榜与歌单、歌词、网页登录与直连音频解析",

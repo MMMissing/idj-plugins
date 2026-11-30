@@ -3,7 +3,7 @@
     "schema": 1,
     "id": "com.iduanju.music.catalog",
     "name": "全平台音乐目录（洛雪伴侣）",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
       "name": "iDuanJu"
     },
@@ -28,9 +28,18 @@
       ],
       "media": [
         "*.music.126.net",
+        "*.126.net",
         "y.gtimg.cn",
+        "*.gtimg.cn",
+        "*.qpic.cn",
         "*.kugou.com",
+        "*.kgimg.com",
+        "*.kugou.net",
+        "*.douyinpic.com",
+        "*.douyinvod.com",
         "*.byteimg.com",
+        "*.ibyteimg.com",
+        "*.pstatp.com",
         "*.snssdk.com",
         "*.tiktokcdn.com"
       ],
