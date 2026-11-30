@@ -1,0 +1,71 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.iduanju.music.qishui",
+    "name": "汽水音乐",
+    "version": "1.0.0",
+    "author": {
+      "name": "iDuanJu"
+    },
+    "description": "汽水音乐外部插件：官方热榜与歌单、歌词、网页登录与直连音频解析",
+    "type": "music",
+    "adult": false,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "loginUrl": "https://music.douyin.com/",
+    "permissions": {
+      "http": [
+        "music.douyin.com",
+        "beta-luna.douyin.com"
+      ],
+      "media": [
+        "*.douyinvod.com",
+        "*.byteimg.com",
+        "*.snssdk.com",
+        "*.pstatp.com",
+        "*.tiktokcdn.com"
+      ],
+      "storage": false,
+      "login": true,
+      "cookieShare": [
+        {
+          "from": "music.douyin.com",
+          "to": [
+            "beta-luna.douyin.com"
+          ],
+          "names": [
+            "sessionid",
+            "sessionid_ss",
+            "sid_tt",
+            "uid_tt"
+          ]
+        }
+      ]
+    },
+    "capabilities": [
+      "play",
+      "search",
+      "charts",
+      "playlists",
+      "playlistDetail",
+      "lyrics",
+      "accountProfile",
+      "accountLogout"
+    ],
+    "settings": [],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-1W975eHtN7MLYILCO+9AUax6lZmbq29EuDjKXZmtnqc="
+      }
+    },
+    "update": {
+      "url": "https://my-name-is-alan.github.io/idj-plugins/packages/music-qishui.idjplugin"
+    }
+  },
+  "files": {
+    "main.js": "// 汽水音乐 · iDuanJu idj1 外部音乐插件\nconst LUNA_UA = 'Luna/19.1.0 Android';\nconst WEB_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';\nconst CHARTS = [\n  ['7069231390427974693', '汽水热歌榜', '每日更新'],\n  ['7069232325124467749', '汽水新歌榜', '每日更新'],\n  ['7069232098762075173', '汽水飙升榜', '每日更新'],\n  ['7069232693954792485', '汽水欧美榜', '每日更新']\n];\n\nfunction httpsUrl(u) {\n  const s = String(u || '').trim();\n  if (!s) return '';\n  if (s.startsWith('//')) return 'https:' + s;\n  return s.replace(/^http:\\/\\//i, 'https://');\n}\n\nfunction coverFromUrlInfo(info) {\n  if (!info || typeof info !== 'object') return '';\n  const urls = Array.isArray(info.urls) ? info.urls : [];\n  const base = urls[0] ? String(urls[0]) : '';\n  const uri = String(info.uri || '');\n  if (base && uri && base.indexOf(uri) < 0) return httpsUrl(base + uri + '~c5_720x720.jpeg');\n  return httpsUrl(base);\n}\n\nfunction parseLunaTrack(tr) {\n  if (!tr || !tr.id) return null;\n  const title = String(tr.name || '').trim();\n  if (!title) return null;\n  const artists = (Array.isArray(tr.artists) ? tr.artists : []).map(a => a && a.name).filter(Boolean).join(' / ') || '未知歌手';\n  const al = tr.album || {};\n  return {\n    id: String(tr.id),\n    title,\n    artist: artists,\n    album: String(al.name || ''),\n    cover: coverFromUrlInfo(al.url_cover),\n    duration: Math.max(30, Math.round(Number(tr.duration || 210000) / 1000)),\n    quality: 'AAC 256k',\n    entitlement: 'full',\n    artistId: (tr.artists && tr.artists[0] && tr.artists[0].id) ? String(tr.artists[0].id) : '',\n    albumId: al.id ? String(al.id) : '',\n    lxPlatform: 'qs'\n  };\n}\n\nasync function fetchPlaylistTracks(pid) {\n  const r = await host.http.request({\n    method: 'POST',\n    url: 'https://beta-luna.douyin.com/luna/playlist/detail',\n    direct: true,\n    headers: { 'User-Agent': LUNA_UA, 'Content-Type': 'application/json' },\n    body: JSON.stringify({ playlist_id: String(pid), count: 50 }),\n    responseType: 'json',\n    timeout: 15000\n  });\n  const o = (r.body && typeof r.body === 'object') ? r.body : {};\n  const arr = Array.isArray(o.media_resources) ? o.media_resources : [];\n  return arr.map(it => {\n    const tr = it && it.entity && it.entity.track_wrapper && it.entity.track_wrapper.track;\n    return parseLunaTrack(tr);\n  }).filter(Boolean);\n}\n\nasync function fetchTrackShareData(trackId) {\n  const r = await host.http.request({\n    url: `https://music.douyin.com/qishui/share/track?track_id=${encodeURIComponent(trackId)}`,\n    direct: true,\n    headers: { 'User-Agent': WEB_UA },\n    timeout: 15000\n  });\n  const html = String(r.body || '');\n  const m = html.match(/_ROUTER_DATA\\s*=\\s*(\\{[\\s\\S]*?\\});?\\s*<\\/script>/);\n  if (!m) return null;\n  try {\n    const root = JSON.parse(m[1]);\n    const loader = root && root.loaderData;\n    if (!loader || typeof loader !== 'object') return null;\n    for (const k of Object.keys(loader)) {\n      const node = loader[k];\n      if (node && (node.audioWithLyricsOption || node.track_page)) return node;\n    }\n  } catch (_) {}\n  return null;\n}\n\nexport default {\n  async search({ keyword = '', limit = 15 }) {\n    const q = String(keyword || '').trim();\n    if (!q) return { items: [] };\n    try {\n      const r = await host.http.request({\n        method: 'POST',\n        url: 'https://beta-luna.douyin.com/luna/search/block',\n        direct: true,\n        headers: { 'User-Agent': LUNA_UA, 'Content-Type': 'application/json' },\n        body: JSON.stringify({ q, search_method: 'input', count: Math.min(limit, 20), cursor: '0' }),\n        responseType: 'json',\n        timeout: 15000\n      });\n      const o = (r.body && typeof r.body === 'object') ? r.body : {};\n      const groups = Array.isArray(o.result_groups) ? o.result_groups : [];\n      const items = [];\n      for (const g of groups) {\n        const list = Array.isArray(g && g.data) ? g.data : [];\n        for (const item of list) {\n          const tr = item && item.entity && item.entity.track;\n          const parsed = parseLunaTrack(tr);\n          if (parsed) items.push(parsed);\n        }\n      }\n      return { items: items.slice(0, limit) };\n    } catch (_) {\n      return { items: [] };\n    }\n  },\n\n  async charts() {\n    const items = [];\n    for (const [pid, name, freq] of CHARTS) {\n      try {\n        const tracks = await fetchPlaylistTracks(pid);\n        if (!tracks.length) continue;\n        items.push({\n          id: pid,\n          name,\n          subtitle: freq,\n          updatedLabel: '汽水精选 · ' + freq,\n          cover: (tracks[0] && tracks[0].cover) || '',\n          tracks: tracks.slice(0, 30)\n        });\n      } catch (_) {}\n    }\n    return { items };\n  },\n\n  async playlists() {\n    const c = await this.charts();\n    return {\n      personalized: false,\n      items: c.items.map(x => ({\n        id: x.id,\n        name: x.name,\n        subtitle: `汽水精选 · ${x.tracks.length} 首`,\n        cover: x.cover,\n        trackCount: x.tracks.length,\n        playCountText: '汽水精选',\n        tracks: x.tracks\n      }))\n    };\n  },\n\n  async playlistDetail({ id }) {\n    const tracks = await fetchPlaylistTracks(id);\n    return { id: String(id), tracks };\n  },\n\n  async lyrics({ id }) {\n    const node = await fetchTrackShareData(id);\n    const opt = node && node.audioWithLyricsOption;\n    const raw = (opt && opt.lyric && (opt.lyric.content || opt.lyric.lrc)) || '';\n    return { lrc: String(raw) };\n  },\n\n  async play({ id }) {\n    const node = await fetchTrackShareData(id);\n    const opt = node && node.audioWithLyricsOption;\n    const u = httpsUrl((opt && opt.url) || '');\n    if (u) return { url: u, quality: 'AAC 256k', entitlement: 'full' };\n    return {};\n  },\n\n  async accountProfile() {\n    return { loggedIn: false };\n  },\n\n  async accountLogout() {\n    return { ok: true };\n  }\n};\n"
+  }
+}

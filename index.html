@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i短剧插件订阅源</title>
+<style>
+  :root { color-scheme: light dark; --bg:#0d1117; --card:#161b22; --bd:#30363d; --fg:#e6edf3; --sub:#8b949e; --acc:#58a6ff; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f6f8fa; --card:#fff; --bd:#d0d7de; --fg:#1f2328; --sub:#59636e; --acc:#0969da; } }
+  body { margin:0; font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  .wrap { max-width:920px; margin:32px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:20px; margin-bottom:20px; }
+  h1 { margin:0 0 8px; font-size:22px; }
+  p { margin:6px 0; color:var(--sub); }
+  .url-box { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  input { flex:1; min-width:240px; padding:10px 12px; border-radius:8px; border:1px solid var(--bd); background:var(--bg); color:var(--fg); font-family:ui-monospace,monospace; font-size:13px; }
+  button { padding:10px 16px; border-radius:8px; border:0; background:var(--acc); color:#fff; font-weight:600; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--bd); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  .sub { font-size:12px; color:var(--sub); font-family:ui-monospace,monospace; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:rgba(88,166,255,.15); color:var(--acc); }
+  .badge.warn { background:rgba(248,81,73,.15); color:#f85149; }
+  a { color:var(--acc); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>i短剧插件订阅源</h1>
+    <p>打开 i短剧 App → <strong>我的 → 插件管理 → 添加订阅地址</strong>，粘贴下方地址即可一键安装全部插件并在更新后一键升级。</p>
+    <div class="url-box">
+      <input id="sub" value="https://my-name-is-alan.github.io/idj-plugins/subscription.json" readonly onclick="this.select()">
+      <button onclick="navigator.clipboard.writeText(document.getElementById('sub').value);this.textContent='已复制';setTimeout(()=>this.textContent='复制订阅地址',1800)">复制订阅地址</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16px">当前收录（7 个插件）</h2>
+    <table>
+      <thead><tr><th>插件</th><th>分类</th><th>版本</th><th>说明</th><th>包</th></tr></thead>
+      <tbody><tr><td><strong>红果短剧</strong><div class='sub'>com.iduanju.hongguo</div></td><td><span class='badge'>短剧</span></td><td><code>v2.0.0</code></td><td>红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步</td><td><a href='packages/hongguo.idjplugin'>下载</a></td></tr><tr><td><strong>黄果短剧</strong> <span class="badge warn">18+</span><div class='sub'>com.iduanju.huangguo</div></td><td><span class='badge'>短剧</span></td><td><code>v1.1.0</code></td><td>黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁</td><td><a href='packages/huangguo.idjplugin'>下载</a></td></tr><tr><td><strong>QQ 音乐</strong><div class='sub'>com.iduanju.music.qq</div></td><td><span class='badge'>音乐</span></td><td><code>v1.0.0</code></td><td>QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析</td><td><a href='packages/music-qq.idjplugin'>下载</a></td></tr><tr><td><strong>全平台音乐目录（洛雪伴侣）</strong><div class='sub'>com.iduanju.music.catalog</div></td><td><span class='badge'>音乐</span></td><td><code>v1.0.0</code></td><td>免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，专为搭配洛雪自定义音源（.js）播放无损直链而设计</td><td><a href='packages/music-catalog.idjplugin'>下载</a></td></tr><tr><td><strong>汽水音乐</strong><div class='sub'>com.iduanju.music.qishui</div></td><td><span class='badge'>音乐</span></td><td><code>v1.0.0</code></td><td>汽水音乐外部插件：官方热榜与歌单、歌词、网页登录与直连音频解析</td><td><a href='packages/music-qishui.idjplugin'>下载</a></td></tr><tr><td><strong>网易云音乐</strong><div class='sub'>com.iduanju.music.netease</div></td><td><span class='badge'>音乐</span></td><td><code>v1.0.0</code></td><td>网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步</td><td><a href='packages/music-netease.idjplugin'>下载</a></td></tr><tr><td><strong>酷狗音乐</strong><div class='sub'>com.iduanju.music.kugou</div></td><td><span class='badge'>音乐</span></td><td><code>v1.0.0</code></td><td>酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析</td><td><a href='packages/music-kugou.idjplugin'>下载</a></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
