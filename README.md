@@ -19,7 +19,7 @@ https://my-name-is-alan.github.io/idj-plugins/subscription.json
 | 来源 / 作者 | 仓库链接 | 收录范围与说明 |
 | :--- | :--- | :--- |
 | **twobirdsfly / Hentai-Park** | https://github.com/twobirdsfly/Hentai-Park | `packages/hp-*.idjplugin`（共 40 个 `com.iduanju.hp.*` 插件）：基于 `Hentai-Park` 开源项目的站点解析规则适配封装为 `idj1` 格式，完整保留原作者及仓库链接。 |
-| **syiyi** | — | `packages/91porn.idjplugin`（`com.idj.bundled.91porn`）：91Porn 视频源插件原作者。 |
+| **s949492225（syiyi）** | https://github.com/s949492225/91porn | `packages/91porn.idjplugin`（`com.idj.bundled.91porn`）：91Porn 视频源插件源码与维护版本，修复登录、最近加精和当前最热播放解析。 |
 | **iDuanJu 社区维护** | https://github.com/my-name-is-alan/idj-plugins | 短剧（红果短剧、黄果短剧）、音乐（网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐目录）、漫画（包子漫画、MangaDex、18comic、Komikindo、Manga18fx）及常见视频插件。 |
 
 如原作者对本仓库的收录、署名方式或内容有任何意见与调整需求，请随时提交 Issue，我们将第一时间配合修改或下架。
