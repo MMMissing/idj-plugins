@@ -436,7 +436,7 @@
     {
       "id": "com.iduanju.comic.mangadex",
       "name": "MangaDex",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "comic",
       "adult": false,
       "description": "MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节",
@@ -445,7 +445,7 @@
     {
       "id": "com.iduanju.comic.baozimh",
       "name": "包子漫画",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "comic",
       "adult": false,
       "description": "国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退）",
@@ -454,7 +454,7 @@
     {
       "id": "com.idj.bundled.jm18comic",
       "name": "18comic 禁漫",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "comic",
       "adult": true,
       "description": "18comic（禁漫天堂）中文成人漫画。自动轮换镜像（发布页 jmcomicgo.org），Cloudflare 在本插件独立的隐藏网页里验证，图片分段由 App 原生还原。",
@@ -463,7 +463,7 @@
     {
       "id": "com.iduanju.hp.cosplaytele",
       "name": "CosplayTele",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "comic",
       "adult": true,
       "description": "CosplayTele（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park",
@@ -517,7 +517,7 @@
     {
       "id": "com.iduanju.hp.nudecosplay",
       "name": "NudeCosplay",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "comic",
       "adult": true,
       "description": "NudeCosplay（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park",
@@ -526,7 +526,7 @@
     {
       "id": "com.iduanju.hp.pixibb",
       "name": "PixiBB",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "comic",
       "adult": true,
       "description": "PixiBB（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park",
