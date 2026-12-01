@@ -110,6 +110,15 @@
       "manifest": "packages/hp-huangdou.idjplugin"
     },
     {
+      "id": "com.iduanju.novel.fanqie",
+      "name": "番茄小说",
+      "version": "1.0.0",
+      "type": "novel",
+      "adult": false,
+      "description": "番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码",
+      "manifest": "packages/fanqie.idjplugin"
+    },
+    {
       "id": "com.iduanju.music.qq",
       "name": "QQ 音乐",
       "version": "1.0.1",

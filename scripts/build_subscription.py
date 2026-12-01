@@ -9,10 +9,11 @@ import json
 import os
 import shutil
 
-TYPE_ORDER = {"shortdrama": 0, "music": 1, "video": 2, "comic": 3, "live": 4}
-TYPE_LABEL = {"shortdrama": "短剧", "music": "音乐", "video": "视频", "comic": "漫画", "live": "直播"}
+TYPE_ORDER = {"shortdrama": 0, "novel": 1, "music": 2, "video": 3, "comic": 4, "live": 5}
+TYPE_LABEL = {"shortdrama": "短剧", "novel": "小说", "music": "音乐", "video": "视频", "comic": "漫画", "live": "直播"}
 TYPE_ICON = {
     "shortdrama": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg>',
+    "novel": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>',
     "music": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
     "video": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>',
     "comic": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>',
@@ -125,8 +126,8 @@ def render_html(args_name: str, base_url: str, entries: list) -> str:
     upstream_repos = {}
     for e in entries:
         u = (e.get("_author_contact") or "").strip()
-        if u.startswith("https://") or u.startswith("http://"):
-            name = (e.get("_author_name") or u).strip()
+        name = (e.get("_author_name") or u).strip()
+        if (u.startswith("https://") or u.startswith("http://")) and name not in ("iDuanJu", "i短剧"):
             rec = upstream_repos.setdefault(u, {"name": name, "count": 0})
             rec["count"] += 1
     if upstream_repos:
@@ -184,6 +185,8 @@ def render_html(args_name: str, base_url: str, entries: list) -> str:
   --music-bg: rgba(52, 211, 153, 0.13);
   --drama: #ff7a59;
   --drama-bg: rgba(255, 122, 89, 0.14);
+  --novel: #2dd4bf;
+  --novel-bg: rgba(45, 212, 191, 0.14);
   --video: #60a5fa;
   --video-bg: rgba(96, 165, 250, 0.14);
   --comic: #c084fc;
@@ -215,6 +218,8 @@ def render_html(args_name: str, base_url: str, entries: list) -> str:
   --music-bg: rgba(5, 150, 105, 0.1);
   --drama: #ea580c;
   --drama-bg: rgba(234, 88, 12, 0.1);
+  --novel: #0d9488;
+  --novel-bg: rgba(13, 148, 136, 0.1);
   --video: #2563eb;
   --video-bg: rgba(37, 99, 235, 0.1);
   --comic: #9333ea;
@@ -583,6 +588,7 @@ h1 {{
 }}
 .p-icon svg {{ width: 20px; height: 20px; }}
 .icon-shortdrama {{ background: var(--drama-bg); color: var(--drama); }}
+.icon-novel {{ background: var(--novel-bg); color: var(--novel); }}
 .icon-music {{ background: var(--music-bg); color: var(--music); }}
 .icon-video {{ background: var(--video-bg); color: var(--video); }}
 .icon-comic {{ background: var(--comic-bg); color: var(--comic); }}
@@ -617,6 +623,7 @@ h1 {{
   line-height: 1.5;
 }}
 .tag-shortdrama {{ background: var(--drama-bg); color: var(--drama); }}
+.tag-novel {{ background: var(--novel-bg); color: var(--novel); }}
 .tag-music {{ background: var(--music-bg); color: var(--music); }}
 .tag-video {{ background: var(--video-bg); color: var(--video); }}
 .tag-comic {{ background: var(--comic-bg); color: var(--comic); }}
@@ -826,9 +833,9 @@ footer a:hover {{ color: var(--fg); }}
   </header>
 
   <section class="hero">
-    <div class="eyebrow">iOS / Android 通用 · <strong>idj1 插件协议</strong></div>
+    <div class="eyebrow">iOS / Android / PC 通用 · <strong>idj1 插件协议</strong></div>
     <h1>一个订阅地址，收齐常用源</h1>
-    <p class="hero-sub">在 i短剧 App 中添加下方 HTTPS 订阅链接，即可一键批量安装所有短剧与音乐插件，并在新版本发布后直接检测升级。</p>
+    <p class="hero-sub">在 i短剧 App 中添加下方 HTTPS 订阅链接，即可一键批量安装所有短剧、小说、音乐与漫画插件，并在新版本发布后直接检测升级。</p>
 
     <div class="sub-card">
       <div class="sub-label-row">
