@@ -174,11 +174,11 @@
     },
     {
       "id": "com.idj.bundled.tx634",
-      "name": "634影视·麻豆合集",
-      "version": "1.1.0",
+      "name": "634影视",
+      "version": "1.1.1",
       "type": "video",
       "adult": true,
-      "description": "634.tv 聚合源：麻豆/日本/欧美/动漫/国产 12 分区、排序筛选面板、搜索联想、深分页、HLS 多线路回退 ｜ 18+",
+      "description": "634.tv：国产/日本/麻豆等 12 分区、排序筛选、搜索联想、HLS 多线路 ｜ 18+",
       "manifest": "packages/com.idj.bundled.tx634.idjplugin"
     },
     {
